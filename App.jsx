@@ -2,6 +2,8 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import Routes from './src/navigation/Routes'
 import { AlbumProvider } from './src/context/AlbumContext'
+import { ArtistProvider } from './src/context/ArtistContext'
+import { ProfileProvider } from './src/context/ProfileContext'
 
 
 
@@ -11,9 +13,13 @@ import { AlbumProvider } from './src/context/AlbumContext'
 
 const App = () => {
   return (
+    <ProfileProvider>
     <AlbumProvider>
+      <ArtistProvider>
       <Routes />
+      </ArtistProvider>
     </AlbumProvider>
+      </ProfileProvider>
   )
 }
 
