@@ -44,7 +44,7 @@ const followerFormat = (count) => {
           {
             public_playlists.map(playlist => (
               <View 
-              key={playlist.url}
+              key={playlist?.url}
               style={{
                 marginVertical:10,
                 flexDirection:"row",

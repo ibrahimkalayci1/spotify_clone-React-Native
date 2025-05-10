@@ -80,3 +80,4 @@ To learn more about React Native, take a look at the following resources:
 # spotify_clone
 # spotifyclne
 # spotify_clone
+# SpotifyClone

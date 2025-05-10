@@ -1,7 +1,7 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { notFoundImage } from '../utils/constants'
-Pressable
+
 const SongCard = ({ item, handlePlay }) => {
  
  

@@ -9,7 +9,7 @@ export const AlbumAPIoptions = {
               numberOfTopResults: '5'
             },
             headers: {
-              'x-rapidapi-key': '337139bc0dmshfcb02f960da296ap12210bjsn34c33ef0ee43',
+              'x-rapidapi-key': '0d3510bb57msha248fbede81a5e0p17028fjsn0730b4798126',
               'x-rapidapi-host': 'spotify23.p.rapidapi.com'
             }
           };
@@ -25,7 +25,7 @@ export const AlbumAPIoptions = {
                 numberOfTopResults: '5'
               },
               headers: {
-                'x-rapidapi-key': '337139bc0dmshfcb02f960da296ap12210bjsn34c33ef0ee43',
+                'x-rapidapi-key': '0d3510bb57msha248fbede81a5e0p17028fjsn0730b4798126',
                 'x-rapidapi-host': 'spotify23.p.rapidapi.com'
               }
             };
@@ -39,7 +39,7 @@ export const AlbumAPIoptions = {
                 artistLimit: '10'
               },
               headers: {
-                'x-rapidapi-key': '337139bc0dmshfcb02f960da296ap12210bjsn34c33ef0ee43',
+                'x-rapidapi-key': '0d3510bb57msha248fbede81a5e0p17028fjsn0730b4798126',
                 'x-rapidapi-host': 'spotify23.p.rapidapi.com'
               }
             };
@@ -56,7 +56,7 @@ export const AlbumAPIoptions = {
          limit: '5'
        },
        headers: {
-         'x-rapidapi-key': '337139bc0dmshfcb02f960da296ap12210bjsn34c33ef0ee43',
+         'x-rapidapi-key': '0d3510bb57msha248fbede81a5e0p17028fjsn0730b4798126',
          'x-rapidapi-host': 'shazam.p.rapidapi.com'
                       
                     }
