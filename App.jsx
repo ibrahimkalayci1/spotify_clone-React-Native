@@ -18,7 +18,7 @@ const App = () => {
       <ArtistProvider>
       <Routes />
       </ArtistProvider>
-    </AlbumProvider>
+    </AlbumProvider>                                
       </ProfileProvider>
   )
 }

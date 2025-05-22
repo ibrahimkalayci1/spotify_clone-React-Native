@@ -1,13 +1,23 @@
-// const TrackPlayer = require('react-native-track-player');
+import TrackPlayer, { Event, RepeatMode, Capability } from 'react-native-track-player';
 
-// module.exports = async function () {
-//   TrackPlayer.addEventListener('remote-play', () => {
-//     TrackPlayer.play();
-//   });
+module.exports = async function () {
+  TrackPlayer.addEventListener(Event.RemotePlay, () => {
+    TrackPlayer.play();
+  });
 
-//   TrackPlayer.addEventListener('remote-pause', () => {
-//     TrackPlayer.pause();
-//   });
+  TrackPlayer.addEventListener(Event.RemotePause, () => {
+    TrackPlayer.pause();
+  });
 
-//   // Diğer medya kontrolleri varsa onlar da buraya
-// };
+  TrackPlayer.addEventListener(Event.RemoteNext, () => {
+    TrackPlayer.skipToNext();
+  });
+
+  TrackPlayer.addEventListener(Event.RemotePrevious, () => {
+    TrackPlayer.skipToPrevious();
+  });
+
+  TrackPlayer.addEventListener(Event.RemoteStop, () => {
+    TrackPlayer.destroy();
+  });
+};
