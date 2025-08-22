@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import {
   ArrowCircleDown,
@@ -22,13 +22,13 @@ import {
   Play,
   SearchNormal,
 } from 'iconsax-react-native';
-import {notFoundImage} from '../utils/constants';
-import {SearchAPIOptions} from '../utils/apiOptions';
+import { notFoundImage } from '../utils/constants';
+import { SearchAPIOptions } from '../utils/apiOptions';
 import axios from 'axios';
 import SongCard from '../components/SongCard';
 import Modal from 'react-native-modal';
-import TrackPlayer, {useProgress} from 'react-native-track-player';
-const SongsScreen = ({navigation}) => {
+import TrackPlayer, { Capability, useProgress } from 'react-native-track-player';
+const SongsScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [searchText, setSearchText] = useState('türk');
   const [error, setError] = useState(null);
@@ -56,21 +56,24 @@ const SongsScreen = ({navigation}) => {
   };
   const setupPlayer = async () => {
     try {
-      await TrackPlayer.setupPlayer();
-      TrackPlayer.updateOptions({
-        capabilities: [
-          TrackPlayer.CAPABILITY_PLAY,
-          TrackPlayer.CAPABILITY_PAUSE,
-          TrackPlayer.CAPABILITY_STOP,
-          TrackPlayer.CAPABILITY_SKIP_TO_NEXT,
-          TrackPlayer.CAPABILITY_SKIP_TO_PREVIOUS,
-          TrackPlayer.CAPABILITY_SEEK_TO,
-        ],
-      });
+      const isSetup = await TrackPlayer.setupPlayer();
+      if (isSetup !== null) {
+        await TrackPlayer.updateOptions({
+          stopWithApp: true,
+          capabilities: [
+            Capability.Play,
+            Capability.Pause,
+            Capability.Stop,
+            Capability.SeekTo,
+          ],
+          compactCapabilities: [Capability.Play, Capability.Pause],
+        });
+      }
     } catch (error) {
-      console.log(error);
+      console.log('setupPlayer error:', error);
     }
   };
+  
   const handlePlay = async track => {
     const uriAction = track?.hub?.actions?.find(
       action => action?.type === 'uri',
@@ -121,12 +124,15 @@ const SongsScreen = ({navigation}) => {
     setIsPlaying(!isPlaying);
   };
   useEffect(() => {
-    handleSearch();
-    setupPlayer();
+    const init = async () => {
+      await setupPlayer();
+      await handleSearch();
+    };
+    init();
   }, []);
   return (
-    <LinearGradient colors={['#040305', '#131624']} style={{flex: 1}}>
-      <ScrollView style={{flex: 1, marginTop: 10}}>
+    <LinearGradient colors={['#040305', '#131624']} style={{ flex: 1 }}>
+      <ScrollView style={{ flex: 1, marginTop: 10 }}>
         <View
           style={{
             flexDirection: 'row',
@@ -135,7 +141,7 @@ const SongsScreen = ({navigation}) => {
           }}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
-            style={{marginHorizontal: 15}}>
+            style={{ marginHorizontal: 15 }}>
             <ArrowLeft size={32} color="white" />
           </TouchableOpacity>
           <Pressable
@@ -179,7 +185,7 @@ const SongsScreen = ({navigation}) => {
             marginTop: 30,
             gap: 10,
           }}>
-          <Text style={{fontSize: 18, color: 'white', fontWeight: 'bold'}}>
+          <Text style={{ fontSize: 18, color: 'white', fontWeight: 'bold' }}>
             {searchText === ''
               ? 'Search Songs'
               : `${searchText} için arama sonuçları:`}
@@ -192,7 +198,7 @@ const SongsScreen = ({navigation}) => {
               keyExtractor={item => item.key}
               scrollEnabled={false}
               nestedScrollEnabled={false}
-              renderItem={({item}) => (
+              renderItem={({ item }) => (
                 <SongCard item={item} handlePlay={handlePlay} />
               )}
             />
@@ -206,8 +212,8 @@ const SongsScreen = ({navigation}) => {
           onSwipeComplete={() => setModelVisible(false)}>
           <LinearGradient
             colors={['rgb(255,255,255)', 'rgb(0,0,0)']}
-            start={{x: 0, y: 0}}
-            end={{x: 0, y: 1}}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 1 }}
             style={{
               width: '100%',
               height: '100%',
@@ -226,7 +232,7 @@ const SongsScreen = ({navigation}) => {
               <TouchableOpacity onPress={() => setModelVisible(false)}>
                 <ArrowCircleDown size={25} color="white" />
               </TouchableOpacity>
-              <Text style={{fontSize: 25, color: 'white', marginLeft: 20}}>
+              <Text style={{ fontSize: 25, color: 'white', marginLeft: 20 }}>
                 Track Player
               </Text>
             </View>
@@ -245,27 +251,27 @@ const SongsScreen = ({navigation}) => {
                     selectedTrack?.images?.coverart ||
                     notFoundImage,
                 }}
-                style={{width: '100%', height: '100%', borderRadius: 20}}
+                style={{ width: '100%', height: '100%', borderRadius: 20 }}
                 resizeMode="cover"
               />
             </View>
-            <View style={{marginTop: 20, marginHorizontal: 10}}>
+            <View style={{ marginTop: 20, marginHorizontal: 10 }}>
               <View
                 style={{
                   flexDirection: 'row',
                   justifyContent: 'space-between',
                   marginRight: 20,
                 }}>
-                <Text style={{color: 'white', fontSize: 20, fontWeight: '800'}}>
+                <Text style={{ color: 'white', fontSize: 20, fontWeight: '800' }}>
                   {selectedTrack?.title}
                 </Text>
                 <Heart size="24" color="rgb(3, 2, 2)" />
               </View>
-              <Text style={{color: 'gray', fontSize: 16, fontWeight: '600'}}>
+              <Text style={{ color: 'gray', fontSize: 16, fontWeight: '600' }}>
                 {selectedTrack?.subtitle}
               </Text>
             </View>
-            <View style={{flex: 1, marginTop: 15}}>
+            <View style={{marginTop: 15 }}>
               <View
                 style={{
                   width: '100%',
@@ -278,9 +284,8 @@ const SongsScreen = ({navigation}) => {
                   style={[
                     styles.progressbar,
                     {
-                      width: `${
-                        (progress.position / progress.duration) * 100
-                      }%`,
+                      width: `${(progress.position / progress.duration) * 100
+                        }%`,
                     },
                   ]}
                 />
@@ -304,10 +309,10 @@ const SongsScreen = ({navigation}) => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
               }}>
-              <Text style={{color: 'white', fontSize: 15}}>
+              <Text style={{ color: 'white', fontSize: 15 }}>
                 {formatTime(progress.position)}
               </Text>
-              <Text style={{color: 'white', fontSize: 15, marginRight: 15}}>
+              <Text style={{ color: 'white', fontSize: 15, marginRight: 15 }}>
                 {formatTime(progress.duration)}
               </Text>
             </View>
@@ -319,8 +324,9 @@ const SongsScreen = ({navigation}) => {
                 alignItems: 'center',
                 gap: 50,
               }}>
-              <TouchableOpacity onPress={seekBackward}>
-                <Backward10Seconds size={32} color="#FF8A65" />
+              <TouchableOpacity onPress={seekBackward} style={{
+              }}>
+                <Backward10Seconds size={32} color="white" />
               </TouchableOpacity>
               <TouchableOpacity onPress={togglePlayback}>
                 {isPlaying ? (
